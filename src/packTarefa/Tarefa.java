@@ -10,12 +10,17 @@ public class Tarefa {
 		inp.close();
 	}
 	public static boolean senhaValida(String senha) {
+		boolean temMai = false;
+		boolean temMin = false;
+		boolean temNum = false;
 		if (senha.length() < 8) return false;
-		System.out.println(senha.length());
-		for(int i = 0; i < senha.length(); i++ ){
-			
-		}
 		
-		return true;
+		for(int i = 0; i < senha.length(); i++ ){
+			char carac = senha.charAt(i);
+			if (Character.isUpperCase(carac)) temMai = true;
+			if (Character.isLowerCase(carac)) temMin = true;
+			if (Character.isDigit(carac)) temNum = true;
+		}
+		return(temMai && temMin && temNum);
 	}
 }
